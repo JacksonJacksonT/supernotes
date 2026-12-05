@@ -26,8 +26,8 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
 header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--pn);border-bottom:1px solid var(--ln)}
 #ti{flex:1;min-width:140px;font-size:16px;font-weight:600;border:0;background:none;padding:4px 0}
 .vt{display:flex;gap:4px;flex-wrap:wrap}#mn{display:none}
-.tb{display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px;background:var(--pn);border-bottom:1px solid var(--ln)}.tb button,.tb select{padding:3px 9px}
-.zm{display:none}[data-w=map] .zm,[data-w=sm] .zm{display:inline-block}
+.tb{display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px;background:var(--pn);border-bottom:1px solid var(--ln)}.tb button,.tb select{padding:6px 11px}
+.zm{display:none}.pri{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}#nw{padding:9px}#pn2{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--ln)}#pn2.on{display:flex}#hp h2{margin:0}#hp p{margin:.2em 0;line-height:1.7}[data-w=map] .zm,[data-w=sm] .zm{display:inline-block}
 #ws{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
 [data-w=edit] #ws,[data-w=pv] #ws,[data-w=map] #ws{grid-template-columns:1fr}
 [data-w=edit] :is(#pv,#mp),[data-w=pv] :is(#ed,#mp),[data-w=map] :is(#ed,#pv),[data-w=sp] #mp,[data-w=sm] #pv{display:none}
@@ -40,40 +40,42 @@ header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;
 #pv a,.tg{color:var(--ac)}
 #mp{overflow:auto;background:var(--pn);border-left:1px solid var(--ln);user-select:none}#sv svg{display:block}
 #qb{display:flex;gap:8px;align-items:center;padding:8px 14px;background:var(--pn);border-top:1px solid var(--ln)}
-#q{flex:1;min-width:0}#sx{color:var(--mut);font-size:12px;white-space:nowrap}
+#q{display:none}#sx{color:var(--mut);font-size:12px}#qb,#ti{display:none}.tb [data-a=h],.tb [data-a=l],.tb [data-a=c],.tb [data-a=ol]{display:none}
 #ts{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:7px 14px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s}#ts.on{opacity:1}
-#mo{position:fixed;inset:0;display:none;place-items:center;background:#0007}#mo.on{display:grid}
-#mo div{background:var(--pn);padding:14px;border-radius:var(--r);width:min(560px,90vw);display:flex;flex-direction:column;gap:8px}#mt{height:50vh;font:13px/1.5 var(--ef);color:var(--ink);background:var(--bg)}
-@media(max-width:760px){#mn{display:inline-block}
+#mo,#hp{position:fixed;inset:0;z-index:9;display:none;place-items:center;background:#0007}:is(#mo,#hp).on{display:grid}
+:is(#mo,#hp)>div{background:var(--pn);padding:14px;border-radius:var(--r);width:min(560px,90vw);display:flex;flex-direction:column;gap:8px}#mt{height:50vh;font:13px/1.5 var(--ef);color:var(--ink);background:var(--bg)}
+@media(max-width:760px){#mn{display:inline-block}header{flex-wrap:nowrap;gap:5px;padding:8px}header button{padding:7px 8px}.vt{flex:1;flex-wrap:nowrap}.vt button{flex:1;padding:7px 2px}.vt [data-v=sm]{display:none}.tb>*{flex:1;min-width:0}
 aside{position:fixed;top:0;bottom:0;left:0;width:75%;z-index:5;transform:translateX(-100%);transition:transform .2s;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 body.o aside{transform:none}[data-w=sp] #ws,[data-w=sm] #ws{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#pv,#mp{border-left:0;border-top:1px solid var(--ln)}}
 @media print{aside,header,.tb,#qb{display:none!important}body{display:block;overflow:visible;background:#fff;color:#000}#ed,#mp{display:none!important}#pv{display:block!important;overflow:visible;border:0}}
 </style></head><body>
 <aside>
 <div class="hd">萬用筆記</div>
-<div class="sb"><input id="sq" type="search" placeholder="搜尋全部筆記…"><select id="tp" title="用範本新增"></select></div>
+<div class="sb"><button id="nw" class="pri">＋ 新增筆記</button><input id="sq" type="search" placeholder="搜尋筆記…"><select id="tp" title="用範本新增"></select></div>
 <div id="ls"></div>
-<p class="ft">筆記存在這個瀏覽器裡。換裝置或清除資料前，請先「輸出」成 JSON 備份。</p>
+<p class="ft">筆記存在這個瀏覽器裡。換裝置或清除資料前，請先按「儲存／分享 → 備份全部筆記」。</p>
 </aside>
 <main id="wr" data-w="sp">
 <header>
-<button id="mn">☰</button>
+<button id="mn">☰ 筆記</button><button id="nw2" class="pri" title="新增筆記">＋</button>
 <input id="ti" placeholder="標題（可留空，自動取第一行）">
-<span class="vt"><button data-v="edit">文字</button><button data-v="pv">預覽</button><button data-v="map">腦圖</button><button data-v="sp">文字＋預覽</button><button data-v="sm">文字＋腦圖</button></span>
-<select id="st" title="風格"><option value="paper">稿紙風</option><option value="casual">隨性風</option><option value="mono">結構風</option></select>
+<span class="vt"><button data-v="edit">寫</button><button data-v="sm">寫＋腦圖</button><button data-v="map">腦圖</button><button data-v="pv">閱讀</button></span>
+<button id="hq" title="怎麼用">？</button><button id="mr" title="更多">⋯</button>
 </header>
+<div id="pn2"><span>格式</span><button data-a="h">標題</button><button data-a="l">• 清單</button><button data-a="c">☑ 待辦</button><button data-a="ol" title="把每一行都變成清單">整理成條列</button><label>外觀風格　<select id="st" title="風格"><option value="paper">稿紙風（橫線，適合結構化）</option><option value="casual">隨性風（手寫感，適合隨手記）</option><option value="mono">結構風（等寬字，像大綱）</option></select></label><button data-a="im">匯入檔案…</button><button data-a="dl" id="dl" title="刪除這則筆記">刪除</button></div>
 <div class="tb">
-<button data-a="h">標題</button><button data-a="l">清單</button><button data-a="c">待辦</button><button data-a="b">粗體</button><button data-a="qq">引用</button><button data-a="tm">時間</button><button data-a="ou">⇤</button><button data-a="in">⇥</button><button data-a="ol" title="把每一行變成清單項目">轉成大綱</button>
-<button data-a="im">匯入檔案</button>
-<select id="ex" title="輸出"><option>輸出 ▾</option><option value="cm">複製 Markdown</option><option value="ct">複製純文字</option><option value="dm">下載 .md</option><option value="dt">下載 .txt</option><option value="dh">下載 .html</option><option value="dj">全部備份 .json</option><option value="ds">腦圖 .svg</option><option value="dp">腦圖 .png</option></select>
+<button data-a="h" title="把這一行變成標題">標題</button><button data-a="l" title="這一行加上圓點">• 清單</button><button data-a="c" title="這一行加上打勾方格">☑ 待辦</button><button data-a="ou" title="往外退一層">← 退一層</button><button data-a="in" title="往內縮一層，變成子項目">縮排 →</button><button data-a="ol" title="把每一行都變成清單">整理成條列</button>
+
+<button id="mb" hidden>🎤 語音輸入</button><select id="ex" title="複製或下載"><option>📤 儲存／分享</option><option value="cm">複製全文</option><option value="ct">複製純文字（無符號）</option><option value="dm">下載 .md 檔</option><option value="dt">下載 .txt 檔</option><option value="dh">下載網頁 .html</option><option value="dj">備份全部筆記（.json）</option><option value="ds">下載腦圖 .svg</option><option value="dp">下載腦圖圖片 .png</option></select>
 <button class="zm" data-a="zo">縮小</button><button class="zm" data-a="zi">放大</button><button class="zm" data-a="zf">適中</button>
-<button data-a="dl" id="dl">刪除</button>
+
 </div>
-<div id="ws"><textarea id="ed" spellcheck="false" placeholder="想到什麼就寫什麼。想整理時，用上面的工具或切到腦圖。"></textarea><article id="pv"></article><div id="mp"><div id="sv"></div></div></div>
-<div id="qb"><input id="q"><button id="mb" hidden title="語音速記">語音</button><span id="sx"></span></div>
+<div id="ws"><textarea id="ed" spellcheck="false" placeholder="直接寫，每行一點。&#10;&#10;想分層？按上面的「縮排 →」，這行就會放進上一行底下。&#10;寫完按「腦圖」看全貌。"></textarea><article id="pv"></article><div id="mp"><div id="sv"></div></div></div>
+<div id="qb"><input id="q"><span id="sx"></span></div>
 </main>
 <input type="file" id="fi" hidden multiple accept=".md,.markdown,.txt,.text,.json,.csv,.html,.htm">
 <div id="ts"></div>
+<div id="hp"><div><h2>怎麼用？三步就會</h2><p><b>① 寫</b>　打開就能寫，想到什麼寫什麼。每行一個想法。想分層，按上面的「縮排 →」。標題、清單、待辦在右上角「⋯」裡。</p><p><b>② 看</b>　按上面的「腦圖」，你寫的字會自動畫成腦圖，不用重做。「閱讀」是整齊版。</p><p><b>③ 帶走</b>　按「📤 儲存／分享」，複製或下載成文字、網頁、圖片。</p><p style="color:var(--mut)">想換外觀、匯入檔案：按右上角「⋯ 更多」。</p><button class="pri" id="hg">先看範例</button><button id="hc">我要開始寫</button></div></div>
 <div id="mo"><div><span>此環境無法直接下載，請複製下面的文字自行儲存：</span><textarea id="mt" readonly></textarea><button id="mc">關閉</button></div></div>
 <script>
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -87,7 +89,7 @@ const name=n=>n.title||guess(n)||'無標題';
 const hm=()=>new Date().toTimeString().slice(0,5);
 const td=new Date().toLocaleDateString('zh-HK',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
 const T={'空白':'','會議記錄':'# 會議記錄\n\n## 資料\n- 日期：\n- 出席：\n\n## 討論\n- \n\n## 決議\n- \n\n## 待辦\n- [ ] 誰／做什麼／何時\n','待辦清單':'# 待辦\n\n## 今天\n- [ ] \n\n## 本週\n- [ ] \n\n## 之後\n- [ ] \n','讀書筆記':'# 書名\n\n## 重點\n- \n\n## 金句\n> \n\n## 我的想法\n- \n\n## 行動\n- [ ] \n','腦力激盪':'# 主題\n\n## 問題\n- \n\n## 點子\n- \n  - \n\n## 資源\n- \n\n## 下一步\n- [ ] \n','日記':'# '+td+'\n\n## 發生了什麼\n- \n\n## 心情\n- \n\n## 感謝\n- \n'};
-const WEL='# 歡迎使用萬用筆記\n\n先亂寫，再慢慢整理。同一份內容，可以用不同方式看。\n\n## 輸入\n- 直接打字：Tab 縮排，Enter 自動續行\n- 下方速記列：打一行，或按「語音」\n- 匯入檔案、拖放檔案進來\n\n## 輸出\n- 複製或下載 Markdown、TXT、HTML、JSON\n- 腦圖可存成 SVG、PNG\n\n## 試試看\n- [ ] 切到「腦圖」，點一下節點可收合\n- [x] 在預覽裡點方格就能打勾\n- [ ] 換上「隨性風」或「結構風」\n  - 還可以用左邊的範本新增筆記 #靈感\n';
+const WEL='# 歡迎使用萬用筆記\n\n先亂寫，再慢慢整理。同一份內容，可以用不同方式看。\n\n## 輸入\n- 直接打字：Tab 縮排，Enter 自動續行\n- 按工具列的「語音輸入」，說的話會加在最後\n- 按「⋯ 更多」匯入檔案，或直接拖進來\n\n## 輸出\n- 複製或下載 Markdown、TXT、HTML、JSON\n- 腦圖可存成 SVG、PNG\n\n## 試試看\n- [ ] 點右邊腦圖的節點，可以收合分支\n- [x] 切到「閱讀」，點方格就能打勾\n- [ ] 按「⋯ 更多」換成「隨性風」或「結構風」\n  - 左邊「用範本新增」有會議、待辦、日記等 #靈感\n';
 function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
 function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&Array.isArray(d.notes))S=Object.assign(S,d)}catch(e){}}
 function save(){clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('無法自動保存，請用「輸出」備份')}},300)}
@@ -104,14 +106,14 @@ while(ul){o.push('</ul>');ul--}
 if(m=raw.match(/^(#{1,6})\s+(.*)$/))o.push(`<h${m[1].length}>${il(m[2])}</h${m[1].length}>`);
 else if(/^>/.test(raw))o.push('<blockquote>'+il(raw.replace(/^>\s?/,''))+'</blockquote>');
 else if(/^(-{3,}|\*{3,})\s*$/.test(raw))o.push('<hr>');
-else if(raw.trim())o.push('<p>'+il(raw)+'</p>')});
+else if(raw.trim())o.push('<p style="margin:.2em 0 .2em '+((raw.match(/^\s*/)[0].length>>1)*1.4)+'em">'+il(raw)+'</p>')});
 while(ul){o.push('</ul>');ul--}
 if(code)o.push('<pre>'+E(buf.join('\n'))+'</pre>');return o.join('')}
 function tree(n){const r={t:n.title||guess(n)||'筆記',c:[]},st=[{d:0,n:r}];let hd=0,first=1;
 n.body.split('\n').forEach(raw=>{if(!raw.trim()||/^```/.test(raw))return;const f=first;first=0;let d,t,m;
 if(m=raw.match(/^(#{1,6})\s+(.*)$/)){d=hd=m[1].length;t=m[2];if(f&&d==1&&(!n.title||t.trim()==n.title))return}
 else if(m=raw.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/)){d=hd+1+(m[1].replace(/\t/g,'  ').length>>1);t=m[3]}
-else{d=hd+1;t=raw.trim()}
+else{d=hd+1+(raw.match(/^\s*/)[0].replace(/\t/g,'  ').length>>1);t=raw.trim()}
 t=t.replace(/^\[( |x|X)\]\s*/,'').replace(/^>\s*/,'').replace(/[*_`~]/g,'').trim();if(!t)return;
 while(st.length>1&&st[st.length-1].d>=d)st.pop();const k={t,c:[]};st[st.length-1].n.c.push(k);st.push({d,n:k})});return r}
 function mapSvg(z){const r=tree(cur()),cs=getComputedStyle(document.documentElement),bg=cs.getPropertyValue('--pn').trim()||'#fff',ink=cs.getPropertyValue('--ink').trim()||'#222',H=38,cw=[];let y=0,a='',b='';
@@ -125,20 +127,20 @@ const fl=n.d==0?ink:n.d==1?c:'none';
 b+=`<g${n.c.length?` data-k="${n.k}" style="cursor:pointer"`:''}><title>${E(n.t)}</title><rect x="${x}" y="${cy-14}" width="${n.w}" height="28" rx="9" fill="${fl}" stroke="${c}" stroke-width="${n.d<2?0:1.3}"/><text x="${x+12}" y="${cy+5}" font-size="14" fill="${n.d==0?bg:n.d==1?'#fff':ink}">${E(n.l)}</text>${n.c.length&&col.has(n.k)?`<circle cx="${x+n.w}" cy="${cy}" r="7" fill="${bg}" stroke="${c}"/><text x="${x+n.w}" y="${cy+4}" font-size="11" text-anchor="middle" fill="${ink}">+</text>`:''}</g>`})(r,ink);
 DIM={w,h};
 return `<svg xmlns="http://www.w3.org/2000/svg" width="${w*z}" height="${h*z}" viewBox="0 0 ${w} ${h}" font-family="PingFang HK,Noto Sans TC,Microsoft JhengHei,sans-serif"><rect width="100%" height="100%" fill="${bg}"/>${a}${b}</svg>`}
-const drawMap=()=>{sv.innerHTML=mapSvg(zoom)};
-function fit(){zoom=1;drawMap();zoom=Math.min(1.5,($('#mp').clientWidth-24)/DIM.w);drawMap()}
+const drawMap=()=>{sv.innerHTML=tree(cur()).c.length?mapSvg(zoom):'<p class="em" style="padding:24px;font-size:14px;line-height:1.8">在左邊寫幾行，腦圖就會長出來。<br>用「- 」開頭，再縮排一層，就會變成分支。</p>'};
+function fit(){zoom=1;drawMap();zoom=Math.max(.5,Math.min(1.5,($('#mp').clientWidth-24)/DIM.w));drawMap()}
 function list(){const f=$('#sq').value.trim().toLowerCase();$('#ls').innerHTML=[...S.notes].sort((a,b)=>b.t-a.t).filter(n=>!f||(name(n)+n.body).toLowerCase().includes(f)).map(n=>`<div class="it${n.id==S.cur?' on':''}" data-id="${n.id}"><b>${E(name(n))}</b><small>${new Date(n.t).toLocaleDateString('zh-HK',{month:'numeric',day:'numeric'})}</small></div>`).join('')||'<p class="em">找不到筆記</p>'}
 function aux(){cancelAnimationFrame(ra);ra=requestAnimationFrame(()=>{const n=cur(),v=S.view;if(v=='pv'||v=='sp')pv.innerHTML=md(n.body);if(v=='map'||v=='sm')drawMap();$('#sx').textContent=[...n.body.replace(/\s/g,'')].length+' 字 · '+n.body.split('\n').length+' 行';list()})}
 function open_(){const n=cur();S.cur=n.id;$('#ti').value=n.title;ed.value=n.body;document.body.classList.remove('o');aux();save()}
 function sync(){ed.value=cur().body;cur().t=Date.now();aux();save()}
-function view(v){S.view=v;wr_.dataset.w=v;document.querySelectorAll('.vt button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));aux();save()}
+function view(v){S.view=v;wr_.dataset.w=v;if(v=='map'||v=='sm')setTimeout(fit,60);document.querySelectorAll('.vt button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));aux();save()}
 const LS=(v,s)=>s?v.lastIndexOf('\n',s-1)+1:0;
 const ins=t=>{if(!document.execCommand('insertText',false,t)){ed.setRangeText(t,ed.selectionStart,ed.selectionEnd,'end');ed.dispatchEvent(new Event('input'))}};
 function lp(p){const ls=LS(ed.value,ed.selectionStart);ed.setSelectionRange(ls,ls);ins(p)}
 function wr(a,b){const s=ed.selectionStart,e=ed.selectionEnd;ins(a+ed.value.slice(s,e)+b);if(s==e)ed.setSelectionRange(s+a.length,s+a.length)}
 function ind(back){const v=ed.value,s=ed.selectionStart,e=ed.selectionEnd,ls=LS(v,s);let le=v.indexOf('\n',e);if(le<0)le=v.length;const b=v.slice(ls,le),nb=back?b.replace(/^( {1,2}|\t)/gm,''):b.replace(/^/gm,'  '),d1=back?-((b.match(/^( {1,2}|\t)/)||[''])[0].length):2;ed.setSelectionRange(ls,le);ins(nb);ed.setSelectionRange(Math.max(ls,s+d1),e+nb.length-b.length)}
 function outl(){const n=cur();n.body=n.body.split('\n').map(l=>l.trim()&&!/^\s*([-*+>#]|\d+[.)])\s/.test(l)&&!/^```/.test(l)?'- '+l.trim():l).join('\n');sync();toast('已轉成大綱')}
-function quick(t){t=t.trim();if(!t)return;const n=cur();n.body+=(n.body&&!n.body.endsWith('\n')?'\n':'')+'- '+hm()+' '+t+'\n';ed.value=n.body;n.t=Date.now();aux();save();ed.scrollTop=ed.scrollHeight}
+function quick(t){t=t.trim();if(!t)return;const n=cur();n.body+=(n.body&&!n.body.endsWith('\n')?'\n':'')+'- '+t+'\n';ed.value=n.body;n.t=Date.now();aux();save();ed.scrollTop=ed.scrollHeight}
 async function cp(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}toast('已複製')}
 const fn=()=>name(cur()).replace(/[\\/:*?"<>|]/g,'').slice(0,40)||'note';
 const plain=b=>b.replace(/^(\s*)[-*+]\s+\[( |x|X)\]\s*/gm,(m,s,c)=>s+(c==' '?'☐ ':'☑ ')).replace(/^(\s*)[-*+]\s+/gm,'$1• ').replace(/^#{1,6}\s+/gm,'').replace(/\*\*|~~|`/g,'');
@@ -157,7 +159,7 @@ dc=0;b.textContent='刪除';S.notes=S.notes.filter(n=>n.id!=S.cur);if(!S.notes.l
 $('.tb').onclick=e=>{const f=A[e.target.dataset.a];if(!f)return;if(!/^(im|zo|zi|zf|dl)$/.test(e.target.dataset.a))ed.focus();f()};
 $('#ex').onchange=e=>{const f=X[e.target.value];e.target.selectedIndex=0;f&&f()};
 $('#fi').onchange=e=>{[...e.target.files].forEach(imp);e.target.value=''};
-$('#tp').onchange=e=>{const k=e.target.value;if(!k)return;const n=mk(k=='空白'?'':k,T[k]);S.notes.push(n);S.cur=n.id;col.clear();open_();e.target.selectedIndex=0;ed.focus()};
+$('#tp').onchange=e=>{const k=e.target.value;if(!k)return;const n=mk('',T[k]);S.notes.push(n);S.cur=n.id;col.clear();open_();e.target.selectedIndex=0;ed.focus()};
 $('#st').onchange=e=>{S.st=e.target.value;document.documentElement.dataset.st=S.st;save()};
 $('#ti').oninput=e=>{cur().title=e.target.value;cur().t=Date.now();aux();save()};
 $('#sq').oninput=list;
@@ -174,7 +176,7 @@ if(e.key=='Escape'){esc=1;return}
 if(e.key=='Tab'){if(esc){esc=0;return}e.preventDefault();ind(e.shiftKey);return}
 esc=0;
 if(e.key=='Enter'&&!e.shiftKey&&ed.selectionStart==ed.selectionEnd){const v=ed.value,s=ed.selectionStart,ls=LS(v,s),l=v.slice(ls,s),m=l.match(/^(\s*)([-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?/);
-if(m){e.preventDefault();if(l.trim()==m[0].trim()){ed.setSelectionRange(ls,s);document.execCommand('delete')}else{let k=m[2];if(/\d/.test(k))k=(parseInt(k)+1)+k.slice(-1);ins('\n'+m[1]+k+' '+(m[3]?'[ ] ':''))}}}};
+if(!m&&/^\s+\S/.test(l)){e.preventDefault();ins('\n'+l.match(/^\s+/)[0])}else if(m){e.preventDefault();if(l.trim()==m[0].trim()){ed.setSelectionRange(ls,s);document.execCommand('delete')}else{let k=m[2];if(/\d/.test(k))k=(parseInt(k)+1)+k.slice(-1);ins('\n'+m[1]+k+' '+(m[3]?'[ ] ':''))}}}};
 q.onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){quick(q.value);q.value=''}};
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();[...(e.dataTransfer.files||[])].forEach(imp)});
@@ -182,12 +184,21 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 mb.hidden=!SR;
 if(window.claude){
 claude.use('downloads').then(d=>DL=d).catch(()=>{});
-claude.use('dictation').then(d=>{DK=d;if(d){d.onPartial(({text})=>{q.placeholder=text||'聆聽中…'});d.onFinal(({text})=>quick(text));d.onState(({state})=>{mb.classList.toggle('on',state=='listening');if(state!='listening')q.placeholder=PH})}mb.hidden=!(d||SR)}).catch(()=>{})}
+claude.use('dictation').then(d=>{DK=d;if(d){d.onPartial(({text})=>{toast(text||'聆聽中…')});d.onFinal(({text})=>quick(text));d.onState(({state})=>{mb.classList.toggle('on',state=='listening');if(state!='listening')q.placeholder=PH})}mb.hidden=!(d||SR)}).catch(()=>{})}
 mb.onclick=()=>{if(DK){mb.classList.contains('on')?DK.stop():DK.start().catch(()=>toast('無法啟動語音輸入'));return}
 if(SR){const r=new SR();r.lang='zh-HK';r.onresult=e=>quick(e.results[0][0].transcript);r.onend=()=>mb.classList.remove('on');r.onerror=()=>toast('無法啟動語音輸入');r.start();mb.classList.add('on')}};
 load();if(!S.notes.length)S.notes.push(mk('',WEL));
-if(!['edit','pv','map','sp','sm'].includes(S.view))S.view='sp';
-$('#tp').innerHTML='<option value="">＋ 新增筆記</option>'+Object.keys(T).map(k=>`<option>${k}</option>`).join('');
+T['範例']=WEL;
+const help=o=>$('#hp').classList.toggle('on',o);
+$('#hq').onclick=()=>help(1);$('#hg').onclick=()=>help(0);
+$('#nw').onclick=()=>{const n=mk('','');S.notes.push(n);S.cur=n.id;col.clear();open_();ed.focus()};
+$('#hc').onclick=()=>{help(0);$('#nw').click()};
+$('#mr').onclick=()=>$('#pn2').classList.toggle('on');
+$('#pn2').onclick=e=>{const a=e.target.dataset.a,f=A[a];if(!f)return;if(!/^(im|dl)$/.test(a))ed.focus();f();if(/^(h|l|c|ol)$/.test(a))$('#pn2').classList.remove('on')};$('#nw2').onclick=()=>$('#nw').click();
+if(!S.seen){S.seen=1;const f=S.notes[0];if(S.notes.length==1&&f&&!f.title&&f.body.includes('下方速記列'))f.body=WEL;help(1)}
+if(!S.v3){S.v3=1;S.view=innerWidth>760?'sm':'edit'}
+if(!['edit','pv','map','sm'].includes(S.view))S.view='sm';
+$('#tp').innerHTML='<option value="">用範本新增…</option>'+Object.keys(T).map(k=>`<option>${k}</option>`).join('');
 $('#st').value=S.st;document.documentElement.dataset.st=S.st;q.placeholder=PH;
 open_();view(S.view);
 </script></body></html>
